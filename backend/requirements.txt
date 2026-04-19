@@ -1,0 +1,49 @@
+# ============================================================
+# AI Voice-Based Criminal Sketch Generation System
+# Backend Python Dependencies
+# Install with: pip install -r requirements.txt
+# ============================================================
+
+# --- Web Framework ---
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6       # For file uploads (audio)
+
+# --- Authentication ---
+python-jose[cryptography]==3.3.0   # JWT tokens
+passlib[bcrypt]==1.7.4             # Password hashing
+
+# --- Database ---
+motor==3.3.2                  # Async MongoDB driver
+pymongo==4.6.0                # MongoDB base driver
+
+# --- AI: Speech to Text ---
+#openai-whisper==20231117      # Whisper STT model
+torch==2.1.1                  # PyTorch (CPU+GPU)
+torchaudio==2.1.1
+
+# --- AI: NLP Feature Extraction ---
+spacy==3.7.2                  # NLP library
+# Run after install: python -m spacy download en_core_web_sm
+
+# --- AI: Image Generation ---
+diffusers==0.24.0             # Stable Diffusion pipeline
+transformers==4.35.2          # Hugging Face transformers
+accelerate==0.24.1            # Model acceleration
+Pillow==10.1.0                # Image processing
+safetensors==0.4.1            # Model weight format
+
+# --- Utilities ---
+python-dotenv==1.0.0          # .env file loading
+pydantic==2.5.2               # Data validation (FastAPI uses this)
+pydantic-settings==2.1.0      # Settings management
+aiofiles==23.2.1              # Async file operations
+httpx==0.25.2                 # Async HTTP client
+python-dateutil==2.8.2        # Date parsing utilities
+
+# --- Logging ---
+loguru==0.7.2                 # Advanced logging
+
+# --- Development ---
+pytest==7.4.3
+pytest-asyncio==0.21.1

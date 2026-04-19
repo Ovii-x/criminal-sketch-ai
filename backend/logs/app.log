@@ -1,0 +1,36 @@
+2026-04-19 19:51:19 | INFO | main:lifespan | ============================================================
+2026-04-19 19:51:19 | INFO | main:lifespan | 🚔 Criminal Sketch AI System v1.0.0 Starting...
+2026-04-19 19:51:19 | INFO | main:lifespan | ============================================================
+2026-04-19 19:51:19 | INFO | database:connect_to_mongo | ✅ Connected to MongoDB: criminal_sketch_db
+2026-04-19 19:51:20 | INFO | database:connect_to_mongo | ✅ Database indexes created successfully
+2026-04-19 19:51:20 | INFO | main:lifespan | Sketch storage: C:\Users\shravani soundalakar\Desktop\Criminlal-sketch-ai\backend\static\sketches
+2026-04-19 19:51:20 | INFO | main:lifespan | Pre-loading AI models...
+2026-04-19 19:51:20 | INFO | voice_service:load_whisper_model | Loading Whisper model: 'base'...
+2026-04-19 19:51:20 | INFO | voice_service:load_whisper_model | First run will download model weights. Please wait...
+2026-04-19 19:51:35 | INFO | voice_service:load_whisper_model | ✅ Whisper 'base' loaded in 15.1s
+2026-04-19 19:51:35 | ERROR | sketch_service:load_sd_pipeline | Failed to load Stable Diffusion: cannot import name 'cached_download' from 'huggingface_hub' (C:\Users\shravani soundalakar\AppData\Local\Programs\Python\Python310\lib\site-packages\huggingface_hub\__init__.py)
+2026-04-19 19:51:35 | ERROR | sketch_service:load_sd_pipeline | Try setting MOCK_AI=true in .env for development
+2026-04-19 19:51:35 | WARNING | main:lifespan | Stable Diffusion pre-load failed: cannot import name 'cached_download' from 'huggingface_hub' (C:\Users\shravani soundalakar\AppData\Local\Programs\Python\Python310\lib\site-packages\huggingface_hub\__init__.py)
+2026-04-19 19:51:35 | INFO | main:lifespan | ✅ Server ready!
+2026-04-19 19:51:35 | INFO | main:lifespan | 📖 API Docs: http://localhost:8000/docs
+2026-04-19 19:51:35 | INFO | main:lifespan | 🌐 Frontend: http://localhost:3000
+2026-04-19 19:51:35 | INFO | main:lifespan | ============================================================
+2026-04-19 19:56:20 | INFO | main:lifespan | Shutting down server...
+2026-04-19 19:56:20 | INFO | database:close_mongo_connection | MongoDB connection closed
+2026-04-19 19:56:38 | INFO | main:lifespan | ============================================================
+2026-04-19 19:56:38 | INFO | main:lifespan | 🚔 Criminal Sketch AI System v1.0.0 Starting...
+2026-04-19 19:56:38 | INFO | main:lifespan | ============================================================
+2026-04-19 19:56:38 | INFO | database:connect_to_mongo | ✅ Connected to MongoDB: criminal_sketch_db
+2026-04-19 19:56:38 | INFO | database:connect_to_mongo | ✅ Database indexes created successfully
+2026-04-19 19:56:38 | INFO | main:lifespan | Sketch storage: C:\Users\shravani soundalakar\Desktop\Criminlal-sketch-ai\backend\static\sketches
+2026-04-19 19:56:38 | INFO | main:lifespan | Pre-loading AI models...
+2026-04-19 19:56:38 | INFO | voice_service:load_whisper_model | Loading Whisper model: 'base'...
+2026-04-19 19:56:38 | INFO | voice_service:load_whisper_model | First run will download model weights. Please wait...
+2026-04-19 19:56:39 | INFO | voice_service:load_whisper_model | ✅ Whisper 'base' loaded in 1.0s
+2026-04-19 19:56:39 | ERROR | sketch_service:load_sd_pipeline | Failed to load Stable Diffusion: cannot import name 'cached_download' from 'huggingface_hub' (C:\Users\shravani soundalakar\AppData\Local\Programs\Python\Python310\lib\site-packages\huggingface_hub\__init__.py)
+2026-04-19 19:56:39 | ERROR | sketch_service:load_sd_pipeline | Try setting MOCK_AI=true in .env for development
+2026-04-19 19:56:39 | WARNING | main:lifespan | Stable Diffusion pre-load failed: cannot import name 'cached_download' from 'huggingface_hub' (C:\Users\shravani soundalakar\AppData\Local\Programs\Python\Python310\lib\site-packages\huggingface_hub\__init__.py)
+2026-04-19 19:56:39 | INFO | main:lifespan | ✅ Server ready!
+2026-04-19 19:56:39 | INFO | main:lifespan | 📖 API Docs: http://localhost:8000/docs
+2026-04-19 19:56:39 | INFO | main:lifespan | 🌐 Frontend: http://localhost:3000
+2026-04-19 19:56:39 | INFO | main:lifespan | ============================================================

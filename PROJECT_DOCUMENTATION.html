@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrimeSketch AI — Project Documentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050c1a;color:#e2e8f0;font-family:'Source Sans 3',sans-serif;line-height:1.7}
+a{color:#3b82f6;text-decoration:none}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#0d1526}::-webkit-scrollbar-thumb{background:#1e3a5f;border-radius:3px}
+
+.header{background:linear-gradient(135deg,#050c1a,#0d1a2e);border-bottom:2px solid #1e3a5f;padding:48px 0 40px;text-align:center;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(30,58,95,0.2) 1px,transparent 1px),linear-gradient(90deg,rgba(30,58,95,0.2) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
+.header-badge{font-size:3.5rem;margin-bottom:16px;display:block;position:relative}
+.header-dept{font-family:'Share Tech Mono',monospace;font-size:.7rem;letter-spacing:.3em;color:#64748b;margin-bottom:12px}
+.header-title{font-family:'Rajdhani',sans-serif;font-size:2.8rem;font-weight:700;letter-spacing:.08em;color:#e2e8f0;margin-bottom:8px;position:relative}
+.header-sub{font-family:'Share Tech Mono',monospace;font-size:.7rem;color:#3b82f6;letter-spacing:.2em}
+.header-badges{display:flex;justify-content:center;gap:12px;margin-top:24px;flex-wrap:wrap}
+.badge{font-family:'Share Tech Mono',monospace;font-size:.6rem;padding:4px 10px;border-radius:2px;letter-spacing:.1em}
+.badge-blue{color:#3b82f6;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3)}
+.badge-green{color:#10b981;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3)}
+.badge-amber{color:#f59e0b;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3)}
+
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.toc{background:#0d1a2e;border:1px solid #1e3a5f;border-radius:4px;padding:24px;margin:40px auto;max-width:1100px;margin-left:auto;margin-right:auto}
+.toc-title{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:600;color:#e2e8f0;letter-spacing:.15em;margin-bottom:16px;border-bottom:1px solid #1e3a5f;padding-bottom:8px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.toc-item{font-family:'Share Tech Mono',monospace;font-size:.65rem;color:#64748b;padding:4px 0;letter-spacing:.05em}
+.toc-item a{color:#3b82f6}
+
+section{padding:48px 0}
+.sec-label{font-family:'Share Tech Mono',monospace;font-size:.6rem;color:#3b82f6;letter-spacing:.25em;margin-bottom:8px}
+h2{font-family:'Rajdhani',sans-serif;font-size:1.8rem;font-weight:700;color:#e2e8f0;letter-spacing:.08em;margin-bottom:8px;padding-bottom:10px;border-bottom:1px solid #1e3a5f}
+h3{font-family:'Rajdhani',sans-serif;font-size:1.2rem;font-weight:600;color:#94a3b8;letter-spacing:.08em;margin:24px 0 12px;padding-left:10px;border-left:2px solid #3b82f6}
+h4{font-family:'Share Tech Mono',monospace;font-size:.7rem;color:#64748b;letter-spacing:.15em;margin:20px 0 8px}
+p{color:#94a3b8;margin-bottom:12px;font-size:.95rem}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,#1e3a5f,transparent);margin:0}
+
+pre{background:#060e1c;border:1px solid #1e3a5f;border-radius:4px;padding:20px;overflow-x:auto;margin:16px 0;position:relative}
+code{font-family:'Share Tech Mono',monospace;font-size:.8rem;color:#93c5fd;line-height:1.7}
+.inline-code{font-family:'Share Tech Mono',monospace;font-size:.8rem;color:#93c5fd;background:#060e1c;border:1px solid #1e3a5f;padding:2px 6px;border-radius:2px}
+.comment{color:#334155}
+.keyword{color:#f59e0b}
+.string{color:#10b981}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+
+.card{background:#0d1a2e;border:1px solid #1e3a5f;border-radius:4px;padding:20px}
+.card-title{font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:600;color:#e2e8f0;letter-spacing:.1em;margin-bottom:12px}
+.card-icon{font-size:1.8rem;margin-bottom:8px;display:block}
+
+table{width:100%;border-collapse:collapse;margin:16px 0}
+th{font-family:'Share Tech Mono',monospace;font-size:.55rem;color:#64748b;letter-spacing:.15em;padding:8px 12px;text-align:left;border-bottom:1px solid #1e3a5f;background:#060e1c}
+td{padding:10px 12px;font-size:.85rem;color:#94a3b8;border-bottom:1px solid rgba(30,58,95,.4)}
+td:first-child{color:#e2e8f0;font-family:'Share Tech Mono',monospace;font-size:.75rem}
+
+.step-flow{display:flex;gap:0;margin:24px 0;overflow-x:auto;padding-bottom:4px}
+.step-node{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.step-circle{width:48px;height:48px;border-radius:50%;background:#1d4ed8;border:2px solid #3b82f6;display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.9rem;color:#fff;z-index:1}
+.step-text{font-family:'Share Tech Mono',monospace;font-size:.55rem;color:#64748b;letter-spacing:.1em;margin-top:8px;text-align:center;max-width:80px;line-height:1.4}
+.step-arrow{width:40px;height:2px;background:#1e3a5f;flex-shrink:0;margin-top:24px}
+
+.folder-tree{font-family:'Share Tech Mono',monospace;font-size:.78rem;color:#94a3b8;background:#060e1c;border:1px solid #1e3a5f;border-radius:4px;padding:24px;line-height:2}
+.folder{color:#3b82f6}
+.file{color:#94a3b8}
+.comment-tree{color:#334155}
+
+.alert{padding:14px 16px;border-radius:3px;margin:16px 0;font-size:.85rem}
+.alert-info{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.3);color:#93c5fd;border-left:3px solid #3b82f6}
+.alert-warn{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);color:#fcd34d;border-left:3px solid #f59e0b}
+.alert-success{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);color:#6ee7b7;border-left:3px solid #10b981}
+
+.creds-table td:nth-child(2){font-family:'Share Tech Mono',monospace;color:#3b82f6}
+.creds-table td:nth-child(3){font-family:'Share Tech Mono',monospace;color:#10b981}
+
+.endpoint{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#060e1c;border:1px solid #1e3a5f;border-radius:3px;margin:6px 0}
+.method{font-family:'Share Tech Mono',monospace;font-size:.65rem;padding:2px 8px;border-radius:2px;letter-spacing:.05em;flex-shrink:0}
+.method-post{color:#10b981;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3)}
+.method-get{color:#3b82f6;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3)}
+.method-del{color:#ef4444;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3)}
+.endpoint-path{font-family:'Share Tech Mono',monospace;font-size:.75rem;color:#e2e8f0}
+.endpoint-desc{font-size:.8rem;color:#64748b;margin-left:auto}
+
+.viva-q{background:#0d1a2e;border:1px solid #1e3a5f;border-left:3px solid #f59e0b;border-radius:4px;padding:16px;margin:16px 0}
+.viva-q-text{font-family:'Rajdhani',sans-serif;font-weight:600;color:#fcd34d;margin-bottom:8px}
+.viva-a{font-size:.85rem;color:#94a3b8;line-height:1.6}
+
+footer{background:#060e1c;border-top:1px solid #1e3a5f;padding:24px;text-align:center;font-family:'Share Tech Mono',monospace;font-size:.6rem;color:#1e3a5f;letter-spacing:.1em;margin-top:48px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <span class="header-badge">🚔</span>
+  <div class="header-dept">DEPARTMENT OF INFORMATION TECHNOLOGY — FINAL YEAR PROJECT</div>
+  <h1 class="header-title">AI Voice-Based Criminal Sketch Generation System</h1>
+  <div class="header-sub">FOR LAW ENFORCEMENT — PROJECT DOCUMENTATION v1.0</div>
+  <div class="header-badges">
+    <span class="badge badge-blue">PYTHON · FASTAPI</span>
+    <span class="badge badge-green">REACT · TAILWIND</span>
+    <span class="badge badge-amber">WHISPER · STABLE DIFFUSION</span>
+    <span class="badge badge-blue">MONGODB · JWT</span>
+    <span class="badge badge-green">RUNS ON LOCALHOST</span>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="container">
+<div class="toc">
+  <div class="toc-title">TABLE OF CONTENTS</div>
+  <div class="toc-grid">
+    <div class="toc-item"><a href="#overview">1. Project Overview</a></div>
+    <div class="toc-item"><a href="#tech">2. Technology Stack</a></div>
+    <div class="toc-item"><a href="#structure">3. Folder Structure</a></div>
+    <div class="toc-item"><a href="#pipeline">4. System Pipeline</a></div>
+    <div class="toc-item"><a href="#backend">5. Backend Code</a></div>
+    <div class="toc-item"><a href="#frontend">6. Frontend Code</a></div>
+    <div class="toc-item"><a href="#ai">7. AI Integration</a></div>
+    <div class="toc-item"><a href="#database">8. Database Setup</a></div>
+    <div class="toc-item"><a href="#install">9. Installation Guide</a></div>
+    <div class="toc-item"><a href="#run">10. Run Commands</a></div>
+    <div class="toc-item"><a href="#api">11. API Reference</a></div>
+    <div class="toc-item"><a href="#testing">12. Testing Guide</a></div>
+    <div class="toc-item"><a href="#viva">13. Viva Questions</a></div>
+    <div class="toc-item"><a href="#future">14. Future Scope</a></div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 1: OVERVIEW -->
+<section id="overview">
+<div class="container">
+  <div class="sec-label">SECTION 01</div>
+  <h2>Project Overview</h2>
+  <p>This is a complete AI-powered law enforcement web application where police officers describe a criminal suspect by voice, and the system automatically generates a realistic facial composite sketch using AI.</p>
+
+  <div class="grid4">
+    <div class="card">
+      <span class="card-icon">🎯</span>
+      <div class="card-title">Problem Statement</div>
+      <p>Traditional police sketch artists are rare and slow. Officers need a quick digital tool to generate suspect sketches from verbal eyewitness descriptions.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">💡</span>
+      <div class="card-title">Solution</div>
+      <p>An AI system that converts a voice description into a structured facial feature profile, then generates a photorealistic face using Stable Diffusion.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">👮</span>
+      <div class="card-title">Target Users</div>
+      <p>Police officers, sub-inspectors, CID investigators, and forensic artists who need rapid suspect composite generation in the field.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏆</span>
+      <div class="card-title">Innovation</div>
+      <p>Combines voice recognition, NLP, and image generation in a single pipeline — replacing the need for specialized sketch artists entirely.</p>
+    </div>
+  </div>
+
+  <h3>Key Features at a Glance</h3>
+  <table>
+    <tr><th>FEATURE</th><th>TECHNOLOGY</th><th>STATUS</th></tr>
+    <tr><td>Police Login</td><td>JWT Authentication + bcrypt</td><td>✅ Implemented</td></tr>
+    <tr><td>Voice Recording</td><td>Browser MediaRecorder API</td><td>✅ Implemented</td></tr>
+    <tr><td>Speech-to-Text</td><td>OpenAI Whisper (local)</td><td>✅ Implemented</td></tr>
+    <tr><td>Feature Extraction</td><td>spaCy NLP + Rule-based matching</td><td>✅ Implemented</td></tr>
+    <tr><td>AI Face Generation</td><td>Stable Diffusion v1.5</td><td>✅ Implemented</td></tr>
+    <tr><td>Database Storage</td><td>MongoDB + Motor (async)</td><td>✅ Implemented</td></tr>
+    <tr><td>Case Search</td><td>MongoDB query + REST API</td><td>✅ Implemented</td></tr>
+    <tr><td>Role-Based Access</td><td>Admin / Officer / Supervisor</td><td>✅ Implemented</td></tr>
+    <tr><td>Download Sketch</td><td>PNG export</td><td>✅ Implemented</td></tr>
+    <tr><td>API Documentation</td><td>Swagger UI (auto-generated)</td><td>✅ Implemented</td></tr>
+  </table>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 2: TECH STACK -->
+<section id="tech">
+<div class="container">
+  <div class="sec-label">SECTION 02</div>
+  <h2>Technology Stack</h2>
+
+  <div class="grid2">
+    <div>
+      <h3>Backend</h3>
+      <table>
+        <tr><th>PACKAGE</th><th>PURPOSE</th><th>VERSION</th></tr>
+        <tr><td>FastAPI</td><td>REST API framework</td><td>0.104.1</td></tr>
+        <tr><td>Uvicorn</td><td>ASGI web server</td><td>0.24.0</td></tr>
+        <tr><td>Motor</td><td>Async MongoDB driver</td><td>3.3.2</td></tr>
+        <tr><td>python-jose</td><td>JWT token handling</td><td>3.3.0</td></tr>
+        <tr><td>passlib[bcrypt]</td><td>Password hashing</td><td>1.7.4</td></tr>
+        <tr><td>pydantic</td><td>Data validation schemas</td><td>2.5.2</td></tr>
+        <tr><td>python-dotenv</td><td>Environment config</td><td>1.0.0</td></tr>
+        <tr><td>loguru</td><td>Structured logging</td><td>0.7.2</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>AI Modules</h3>
+      <table>
+        <tr><th>LIBRARY</th><th>PURPOSE</th><th>SIZE</th></tr>
+        <tr><td>openai-whisper</td><td>Speech recognition (STT)</td><td>~140MB (base)</td></tr>
+        <tr><td>torch</td><td>Neural network backend</td><td>~700MB</td></tr>
+        <tr><td>spacy</td><td>NLP feature extraction</td><td>~50MB</td></tr>
+        <tr><td>diffusers</td><td>Stable Diffusion pipeline</td><td>~4GB model</td></tr>
+        <tr><td>transformers</td><td>HuggingFace models</td><td>Shared</td></tr>
+        <tr><td>Pillow</td><td>Image processing/saving</td><td>~15MB</td></tr>
+        <tr><td>accelerate</td><td>GPU/CPU acceleration</td><td>~10MB</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3>Frontend</h3>
+  <div class="grid4">
+    <div class="card">
+      <div class="card-title">React 18</div>
+      <p>Component-based UI library. Hooks for state. React Router for navigation.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Axios</div>
+      <p>HTTP client for API calls. Interceptors for JWT token injection and error handling.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">React Hot Toast</div>
+      <p>Lightweight notification library for success/error feedback messages.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">MediaRecorder API</div>
+      <p>Native browser API for microphone access and WebM audio recording.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 3: STRUCTURE -->
+<section id="structure">
+<div class="container">
+  <div class="sec-label">SECTION 03</div>
+  <h2>Folder Structure</h2>
+
+  <div class="folder-tree">
+<span class="folder">criminal-sketch-ai/</span>
+├── <span class="folder">backend/</span>
+│   ├── <span class="folder">app/</span>
+│   │   ├── <span class="file">__init__.py</span>
+│   │   ├── <span class="file">main.py</span>           <span class="comment-tree">← FastAPI app, startup/shutdown lifecycle</span>
+│   │   ├── <span class="file">config.py</span>         <span class="comment-tree">← Settings loaded from .env</span>
+│   │   ├── <span class="file">auth.py</span>           <span class="comment-tree">← JWT creation, bcrypt, route protection</span>
+│   │   ├── <span class="file">models.py</span>         <span class="comment-tree">← Pydantic schemas (request/response)</span>
+│   │   ├── <span class="file">database.py</span>       <span class="comment-tree">← MongoDB connection + indexes</span>
+│   │   ├── <span class="folder">routes/</span>
+│   │   │   ├── <span class="file">auth_routes.py</span>    <span class="comment-tree">← /api/auth/* endpoints</span>
+│   │   │   ├── <span class="file">voice_routes.py</span>   <span class="comment-tree">← /api/voice/* endpoints</span>
+│   │   │   └── <span class="file">sketch_routes.py</span>  <span class="comment-tree">← /api/sketch/* endpoints</span>
+│   │   └── <span class="folder">services/</span>
+│   │       ├── <span class="file">voice_service.py</span>  <span class="comment-tree">← Whisper STT integration</span>
+│   │       ├── <span class="file">nlp_service.py</span>    <span class="comment-tree">← spaCy feature extraction</span>
+│   │       └── <span class="file">sketch_service.py</span> <span class="comment-tree">← Stable Diffusion generation</span>
+│   ├── <span class="folder">static/sketches/</span>              <span class="comment-tree">← Generated PNG images stored here</span>
+│   ├── <span class="folder">logs/</span>                         <span class="comment-tree">← Application log files</span>
+│   ├── <span class="file">requirements.txt</span>
+│   └── <span class="file">.env.example</span>
+│
+├── <span class="folder">frontend/</span>
+│   ├── <span class="folder">public/</span>
+│   │   └── <span class="file">index.html</span>            <span class="comment-tree">← HTML entry point + Google Fonts</span>
+│   ├── <span class="folder">src/</span>
+│   │   ├── <span class="file">index.js</span>              <span class="comment-tree">← React DOM mount</span>
+│   │   ├── <span class="file">App.js</span>                <span class="comment-tree">← Router + Auth provider setup</span>
+│   │   ├── <span class="folder">api/</span>
+│   │   │   └── <span class="file">axios.js</span>          <span class="comment-tree">← API client + JWT interceptor</span>
+│   │   ├── <span class="folder">context/</span>
+│   │   │   └── <span class="file">AuthContext.js</span>    <span class="comment-tree">← Global auth state</span>
+│   │   ├── <span class="folder">pages/</span>
+│   │   │   ├── <span class="file">Login.js</span>          <span class="comment-tree">← Police login page</span>
+│   │   │   ├── <span class="file">Dashboard.js</span>      <span class="comment-tree">← Main dashboard with stats</span>
+│   │   │   ├── <span class="file">NewSketch.js</span>      <span class="comment-tree">← 4-step sketch generation wizard</span>
+│   │   │   ├── <span class="file">History.js</span>        <span class="comment-tree">← Case history + search</span>
+│   │   │   └── <span class="file">AdminPanel.js</span>     <span class="comment-tree">← Officer management (admin)</span>
+│   │   └── <span class="folder">components/</span>
+│   │       ├── <span class="file">Navbar.js</span>         <span class="comment-tree">← Top navigation</span>
+│   │       ├── <span class="file">VoiceRecorder.js</span>  <span class="comment-tree">← Microphone recording UI</span>
+│   │       └── <span class="file">FeatureDisplay.js</span> <span class="comment-tree">← Facial features grid</span>
+│   ├── <span class="file">package.json</span>
+│   └── <span class="file">.env.example</span>
+│
+├── <span class="folder">database/</span>
+│   └── <span class="file">seed_data.py</span>              <span class="comment-tree">← Sample data generator</span>
+│
+└── <span class="file">README.md</span>
+  </div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 4: PIPELINE -->
+<section id="pipeline">
+<div class="container">
+  <div class="sec-label">SECTION 04</div>
+  <h2>System Pipeline</h2>
+
+  <h3>Main Data Flow</h3>
+  <div class="step-flow">
+    <div class="step-node">
+      <div class="step-circle">1</div>
+      <div class="step-text">OFFICER LOGS IN (JWT)</div>
+    </div>
+    <div class="step-arrow"></div>
+    <div class="step-node">
+      <div class="step-circle">2</div>
+      <div class="step-text">VOICE RECORDED (MediaRecorder)</div>
+    </div>
+    <div class="step-arrow"></div>
+    <div class="step-node">
+      <div class="step-circle">3</div>
+      <div class="step-text">WHISPER STT TRANSCRIPTION</div>
+    </div>
+    <div class="step-arrow"></div>
+    <div class="step-node">
+      <div class="step-circle">4</div>
+      <div class="step-text">SPACY NLP EXTRACTION</div>
+    </div>
+    <div class="step-arrow"></div>
+    <div class="step-node">
+      <div class="step-circle">5</div>
+      <div class="step-text">REVIEW &amp; EDIT FEATURES</div>
+    </div>
+    <div class="step-arrow"></div>
+    <div class="step-node">
+      <div class="step-circle">6</div>
+      <div class="step-text">STABLE DIFFUSION GENERATION</div>
+    </div>
+    <div class="step-arrow"></div>
+    <div class="step-node">
+      <div class="step-circle">7</div>
+      <div class="step-text">SAVED TO MONGODB</div>
+    </div>
+  </div>
+
+  <h3>AI Pipeline Detail</h3>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-title">🎙️ Stage 1 — Whisper STT</div>
+      <p><strong>Input:</strong> WebM audio file (browser recording)</p>
+      <p><strong>Process:</strong> Whisper runs locally, converts audio waveform to text transcript</p>
+      <p><strong>Output:</strong> "The suspect is a male in his mid thirties with dark brown skin..."</p>
+      <p><strong>Model size:</strong> base (~140MB) — good balance of speed and accuracy</p>
+    </div>
+    <div class="card">
+      <div class="card-title">🧠 Stage 2 — spaCy NLP</div>
+      <p><strong>Input:</strong> Raw transcript text</p>
+      <p><strong>Process:</strong> Regex + keyword matching against feature dictionaries for age, gender, skin, hair, eyes, nose, beard, scars</p>
+      <p><strong>Output:</strong> Structured FacialFeatures JSON object with confidence score</p>
+    </div>
+    <div class="card">
+      <div class="card-title">🎨 Stage 3 — Stable Diffusion</div>
+      <p><strong>Input:</strong> FacialFeatures → assembled text prompt</p>
+      <p><strong>Process:</strong> Latent diffusion model generates 512×512 face image from prompt</p>
+      <p><strong>Output:</strong> PNG file saved to <span class="inline-code">static/sketches/</span></p>
+      <p><strong>GPU:</strong> Auto-detected; CPU fallback available</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 9: INSTALLATION -->
+<section id="install">
+<div class="container">
+  <div class="sec-label">SECTION 09</div>
+  <h2>Complete Installation Guide</h2>
+
+  <div class="alert alert-warn">
+    ⚠️ IMPORTANT: Complete all steps in order. Each step depends on the previous one.
+  </div>
+
+  <h3>Step 1 — Install Prerequisites</h3>
+  <table>
+    <tr><th>SOFTWARE</th><th>REQUIRED VERSION</th><th>DOWNLOAD URL</th></tr>
+    <tr><td>Python</td><td>3.10 or higher</td><td>https://python.org/downloads</td></tr>
+    <tr><td>Node.js</td><td>18 LTS or higher</td><td>https://nodejs.org</td></tr>
+    <tr><td>MongoDB Community</td><td>6.0 or higher</td><td>https://mongodb.com/try/download/community</td></tr>
+    <tr><td>Git</td><td>Latest</td><td>https://git-scm.com</td></tr>
+    <tr><td>VS Code</td><td>Latest (recommended)</td><td>https://code.visualstudio.com</td></tr>
+  </table>
+
+  <h4>VERIFY INSTALLATIONS</h4>
+  <pre><code><span class="comment"># Check each tool is installed correctly</span>
+python --version        <span class="comment"># Should show Python 3.10+</span>
+node --version          <span class="comment"># Should show 18+</span>
+npm --version           <span class="comment"># Should show 9+</span>
+mongod --version        <span class="comment"># Should show MongoDB 6.0+</span>
+git --version           <span class="comment"># Should show any version</span></code></pre>
+
+  <h3>Step 2 — Backend Setup</h3>
+  <pre><code><span class="comment"># Navigate to backend folder</span>
+cd criminal-sketch-ai/backend
+
+<span class="comment"># Create Python virtual environment (isolates packages)</span>
+python -m venv venv
+
+<span class="comment"># Activate on Windows</span>
+venv\Scripts\activate
+
+<span class="comment"># Activate on Mac/Linux</span>
+source venv/bin/activate
+
+<span class="comment"># Install all Python packages (this takes 5-10 minutes)</span>
+pip install -r requirements.txt
+
+<span class="comment"># Download spaCy English language model</span>
+python -m spacy download en_core_web_sm
+
+<span class="comment"># Create .env file from template</span>
+copy .env.example .env    <span class="comment"># Windows</span>
+cp .env.example .env      <span class="comment"># Mac/Linux</span>
+
+<span class="comment"># OPTIONAL: Enable mock mode for fast development (no GPU needed)</span>
+<span class="comment"># Edit .env and set: MOCK_AI=true</span></code></pre>
+
+  <h3>Step 3 — Frontend Setup</h3>
+  <pre><code><span class="comment"># Navigate to frontend folder</span>
+cd criminal-sketch-ai/frontend
+
+<span class="comment"># Install Node packages</span>
+npm install
+
+<span class="comment"># Create frontend .env file</span>
+copy .env.example .env    <span class="comment"># Windows</span>
+cp .env.example .env      <span class="comment"># Mac/Linux</span></code></pre>
+
+  <h3>Step 4 — Start MongoDB</h3>
+  <pre><code><span class="comment"># Windows — if MongoDB installed as a service (auto-starts)</span>
+<span class="comment"># Check it's running:</span>
+net start MongoDB
+
+<span class="comment"># Windows — manual start</span>
+mkdir C:\data\db
+mongod --dbpath C:\data\db
+
+<span class="comment"># Mac — using Homebrew</span>
+brew services start mongodb-community
+
+<span class="comment"># Mac/Linux — manual</span>
+mkdir -p ~/data/db
+mongod --dbpath ~/data/db</code></pre>
+
+  <h3>Step 5 — Seed Sample Data</h3>
+  <pre><code><span class="comment"># Create sample officers and sketches in database</span>
+cd criminal-sketch-ai/database
+python seed_data.py
+
+<span class="comment"># Expected output:</span>
+<span class="string">✅ Created: OFF001 — Inspector Arjun Mehta (officer)
+✅ Created: OFF002 — Sub-Inspector Priya Sharma (officer)  
+✅ Created: ADM001 — DCP Rajan Kumar (admin)
+✅ Created: CASE-2024-001 — Armed Robbery
+...
+✅ Database seeded successfully!</span></code></pre>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 10: RUN COMMANDS -->
+<section id="run">
+<div class="container">
+  <div class="sec-label">SECTION 10</div>
+  <h2>Running the Application</h2>
+
+  <div class="alert alert-info">
+    📌 You need THREE terminals open simultaneously: MongoDB, Backend, Frontend.
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <div class="card-title">TERMINAL 1 — MongoDB</div>
+      <pre style="background:#060e1c;padding:12px;border-radius:3px;margin-top:8px"><code style="font-size:.75rem">mongod --dbpath ~/data/db</code></pre>
+      <p style="font-size:.8rem;margin-top:8px;color:#64748b">Keep this running. If MongoDB is a system service, this may already be running.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">TERMINAL 2 — Backend</div>
+      <pre style="background:#060e1c;padding:12px;border-radius:3px;margin-top:8px"><code style="font-size:.75rem">cd backend
+source venv/bin/activate
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000</code></pre>
+      <p style="font-size:.8rem;margin-top:8px;color:#64748b">Wait until you see: <span style="color:#10b981">✅ Server ready!</span></p>
+    </div>
+    <div class="card">
+      <div class="card-title">TERMINAL 3 — Frontend</div>
+      <pre style="background:#060e1c;padding:12px;border-radius:3px;margin-top:8px"><code style="font-size:.75rem">cd frontend
+npm start</code></pre>
+      <p style="font-size:.8rem;margin-top:8px;color:#64748b">Browser opens automatically at localhost:3000</p>
+    </div>
+  </div>
+
+  <h3>Access URLs</h3>
+  <table>
+    <tr><th>SERVICE</th><th>URL</th><th>PURPOSE</th></tr>
+    <tr><td>Frontend App</td><td>http://localhost:3000</td><td>Main police dashboard UI</td></tr>
+    <tr><td>Backend API</td><td>http://localhost:8000</td><td>REST API health check</td></tr>
+    <tr><td>Swagger Docs</td><td>http://localhost:8000/docs</td><td>Interactive API documentation</td></tr>
+    <tr><td>ReDoc Docs</td><td>http://localhost:8000/redoc</td><td>Alternative API reference</td></tr>
+    <tr><td>MongoDB</td><td>mongodb://localhost:27017</td><td>Database connection string</td></tr>
+  </table>
+
+  <h3>Login Credentials</h3>
+  <table class="creds-table">
+    <tr><th>ROLE</th><th>OFFICER ID</th><th>PASSWORD</th><th>PERMISSIONS</th></tr>
+    <tr><td>Officer</td><td>OFF001</td><td>officer123</td><td>View, create, download sketches</td></tr>
+    <tr><td>Officer</td><td>OFF002</td><td>officer456</td><td>View, create, download sketches</td></tr>
+    <tr><td>Admin</td><td>ADM001</td><td>admin@123</td><td>All above + delete + register officers</td></tr>
+  </table>
+
+  <div class="alert alert-success">
+    ✅ First AI generation will download models (~4GB total). Subsequent runs are instant as models are cached.
+    Set MOCK_AI=true in .env to skip downloads during development.
+  </div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 11: API REFERENCE -->
+<section id="api">
+<div class="container">
+  <div class="sec-label">SECTION 11</div>
+  <h2>API Reference</h2>
+
+  <p>Full interactive docs at <strong>http://localhost:8000/docs</strong> — click Authorize and paste your JWT token.</p>
+
+  <h3>Authentication Endpoints</h3>
+  <div class="endpoint"><span class="method method-post">POST</span><span class="endpoint-path">/api/auth/login</span><span class="endpoint-desc">Officer login → returns JWT token</span></div>
+  <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/auth/me</span><span class="endpoint-desc">Get current officer profile (authenticated)</span></div>
+  <div class="endpoint"><span class="method method-post">POST</span><span class="endpoint-path">/api/auth/register</span><span class="endpoint-desc">Register new officer (admin only)</span></div>
+  <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/auth/officers</span><span class="endpoint-desc">List all officers (admin only)</span></div>
+
+  <h3>Voice Processing Endpoints</h3>
+  <div class="endpoint"><span class="method method-post">POST</span><span class="endpoint-path">/api/voice/transcribe</span><span class="endpoint-desc">Upload audio file → transcribed text</span></div>
+  <div class="endpoint"><span class="method method-post">POST</span><span class="endpoint-path">/api/voice/extract</span><span class="endpoint-desc">Text → structured facial features JSON</span></div>
+  <div class="endpoint"><span class="method method-post">POST</span><span class="endpoint-path">/api/voice/process</span><span class="endpoint-desc">Combined: audio → features in one step</span></div>
+
+  <h3>Sketch Endpoints</h3>
+  <div class="endpoint"><span class="method method-post">POST</span><span class="endpoint-path">/api/sketch/generate</span><span class="endpoint-desc">Generate AI sketch from features → save to DB</span></div>
+  <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/sketch/</span><span class="endpoint-desc">List all sketches (paginated)</span></div>
+  <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/sketch/search</span><span class="endpoint-desc">Search by case_id, officer, date range</span></div>
+  <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/sketch/{id}</span><span class="endpoint-desc">Get single sketch by ID</span></div>
+  <div class="endpoint"><span class="method method-del">DELETE</span><span class="endpoint-path">/api/sketch/{id}</span><span class="endpoint-desc">Delete sketch (admin only)</span></div>
+
+  <h3>Sample API Request (JavaScript)</h3>
+  <pre><code><span class="comment">// Login</span>
+<span class="keyword">const</span> loginRes = <span class="keyword">await</span> fetch(<span class="string">'http://localhost:8000/api/auth/login'</span>, {
+  method: <span class="string">'POST'</span>,
+  headers: { <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span> },
+  body: JSON.stringify({ officer_id: <span class="string">'OFF001'</span>, password: <span class="string">'officer123'</span> })
+});
+<span class="keyword">const</span> { access_token } = <span class="keyword">await</span> loginRes.json();
+
+<span class="comment">// Generate sketch</span>
+<span class="keyword">const</span> sketchRes = <span class="keyword">await</span> fetch(<span class="string">'http://localhost:8000/api/sketch/generate'</span>, {
+  method: <span class="string">'POST'</span>,
+  headers: {
+    <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span>,
+    <span class="string">'Authorization'</span>: <span class="string">`Bearer ${access_token}`</span>
+  },
+  body: JSON.stringify({
+    case_id: <span class="string">'CASE-2024-TEST'</span>,
+    incident_type: <span class="string">'Robbery'</span>,
+    features: {
+      gender: <span class="string">'male'</span>,
+      age_range: <span class="string">'30-40'</span>,
+      skin_tone: <span class="string">'dark brown'</span>,
+      beard: <span class="string">'thick beard'</span>
+    }
+  })
+});
+<span class="keyword">const</span> sketch = <span class="keyword">await</span> sketchRes.json();
+console.log(sketch.image_url); <span class="comment">// /static/sketches/sketch_CASE-2024-TEST_abc123.png</span></code></pre>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 13: VIVA -->
+<section id="viva">
+<div class="container">
+  <div class="sec-label">SECTION 13</div>
+  <h2>Viva / Presentation Questions</h2>
+
+  <div class="viva-q">
+    <div class="viva-q-text">Q1: What is the overall architecture of your project?</div>
+    <div class="viva-a">The project follows a 3-tier architecture: React frontend (client), FastAPI backend (server), and MongoDB (database). The AI pipeline is embedded in the backend as microservices. Communication between frontend and backend is via RESTful JSON APIs secured with JWT authentication.</div>
+  </div>
+  <div class="viva-q">
+    <div class="viva-q-text">Q2: Why did you choose FastAPI over Flask or Django?</div>
+    <div class="viva-a">FastAPI offers three key advantages: (1) Native async support using Python's asyncio — critical because AI model inference is computationally heavy and we don't want to block other requests. (2) Automatic Swagger documentation generated from code. (3) Pydantic integration for request/response validation, reducing bugs significantly.</div>
+  </div>
+  <div class="viva-q">
+    <div class="viva-q-text">Q3: How does Whisper work? Why not use Google Speech API?</div>
+    <div class="viva-a">Whisper is a transformer-based encoder-decoder model trained by OpenAI on 680,000 hours of multilingual audio. It runs completely locally — no internet needed, no API key, no cost, no privacy concerns. For police use, local processing is essential for classified data. It supports 99 languages and achieves near-human accuracy on English.</div>
+  </div>
+  <div class="viva-q">
+    <div class="viva-q-text">Q4: How does your NLP feature extractor work?</div>
+    <div class="viva-a">The NLP module uses spaCy for dependency parsing combined with custom rule-based keyword matching. We maintain dictionaries for each facial feature category (e.g., beard types, skin tones). The system uses regex patterns to extract age ranges like "mid thirties" or "around 40". Confidence score = (features found / total feature categories).</div>
+  </div>
+  <div class="viva-q">
+    <div class="viva-q-text">Q5: Explain Stable Diffusion. How does it generate realistic faces?</div>
+    <div class="viva-a">Stable Diffusion is a Latent Diffusion Model (LDM). It works in a compressed latent space rather than pixel space, making it efficient. The process: (1) CLIP text encoder converts the prompt to an embedding vector. (2) A U-Net denoiser iteratively refines a random noise tensor guided by this embedding. (3) A VAE decoder converts the latent representation to a 512×512 PNG. The "guidance scale" controls how closely it follows the text prompt.</div>
+  </div>
+  <div class="viva-q">
+    <div class="viva-q-text">Q6: How is security implemented?</div>
+    <div class="viva-a">Three layers: (1) Passwords are hashed with bcrypt (industry standard — rainbow table resistant). (2) Authentication uses JWT tokens with HS256 signature — tokens expire after 8 hours (a police shift). (3) Role-based access control (RBAC) — admin routes use a separate FastAPI dependency that verifies role="admin" before processing.</div>
+  </div>
+  <div class="viva-q">
+    <div class="viva-q-text">Q7: What are the limitations of your system?</div>
+    <div class="viva-a">Key limitations: (1) Stable Diffusion is slow on CPU (2-5 minutes per image). (2) The NLP extractor uses rule-based matching — it won't understand complex or unusual descriptions. (3) Generated faces are AI composites and cannot be used as sole legal evidence. (4) Requires ~5GB disk space for AI models. Future improvements: real-time face editing, GPU deployment, and integration with national criminal databases.</div>
+  </div>
+  <div class="viva-q">
+    <div class="viva-q-text">Q8: How does CORS work in your project?</div>
+    <div class="viva-a">CORS (Cross-Origin Resource Sharing) allows the React app on localhost:3000 to call the FastAPI server on localhost:8000. Without CORS headers, browsers block cross-origin requests. We configure FastAPI's CORSMiddleware to allow_origins=["http://localhost:3000"] with allow_credentials=True so cookies and Authorization headers work.</div>
+  </div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 14: FUTURE SCOPE -->
+<section id="future">
+<div class="container">
+  <div class="sec-label">SECTION 14</div>
+  <h2>Future Scope</h2>
+
+  <div class="grid4">
+    <div class="card">
+      <span class="card-icon">🔍</span>
+      <div class="card-title">Face Matching</div>
+      <p>Integrate FaceNet to compare generated sketch against existing criminal photo database using cosine similarity scores.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📱</span>
+      <div class="card-title">Mobile App</div>
+      <p>React Native version with offline capability for field officers without stable internet access.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌍</span>
+      <div class="card-title">Multi-language</div>
+      <p>Whisper supports 99 languages. Add NLP support for Hindi, Marathi, Tamil, Telugu descriptions.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">☁️</span>
+      <div class="card-title">Cloud Deployment</div>
+      <p>Deploy on AWS EC2 GPU instance (g4dn.xlarge) for sub-10-second generation. MongoDB Atlas for managed database.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">👴</span>
+      <div class="card-title">Age Progression</div>
+      <p>Use StyleAge GAN to show how the suspect may look 10 or 20 years from now — useful for cold cases.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🧬</span>
+      <div class="card-title">Body Sketch</div>
+      <p>Extend generation to full body including clothing, height estimation, and gait description.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔗</span>
+      <div class="card-title">CCTNS Integration</div>
+      <p>Connect with India's Crime and Criminal Tracking Network &amp; Systems (CCTNS) for national case ID sync.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🧑‍⚖️</span>
+      <div class="card-title">Witness Portal</div>
+      <p>Web link for witnesses to describe suspects remotely via tablet or phone without visiting the police station.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  CRIMINAL SKETCH AI SYSTEM — FINAL YEAR IT PROJECT DOCUMENTATION
+  GENERATED FOR LAW ENFORCEMENT EDUCATIONAL PURPOSES ONLY
+  ALL CREDENTIALS SHOWN ARE FOR DEMONSTRATION ONLY — CHANGE IN PRODUCTION
+</footer>
+
+</body>
+</html>
